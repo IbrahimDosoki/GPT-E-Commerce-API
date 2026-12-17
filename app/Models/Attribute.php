@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Attribute extends Model
 {
+    protected $fillable = ['name', 'slug'];
+    
     // attribute has many values 
     public function values(): HasMany
     {

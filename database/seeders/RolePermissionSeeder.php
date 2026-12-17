@@ -29,6 +29,7 @@ class RolePermissionSeeder extends Seeder
             'users.manage',
 
             'reports.view',
+            'brands.manage',
         ];
 
         foreach ($permissions as $permission) {

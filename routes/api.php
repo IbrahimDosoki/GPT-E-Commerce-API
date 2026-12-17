@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\V1\BrandController;
+use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // Public
@@ -52,4 +55,58 @@ Route::middleware('auth:sanctum')->group(function () {
             'message' => 'You can create products',
         ]);
     })->middleware('permission:products.create');
+});
+//========================= product management routes 
+Route::prefix('v1')->group(function () {
+
+    // Public catalog
+    Route::get('/catalog/products', [
+        ProductController::class,
+        'publicIndex'
+    ]);
+
+    Route::get('/catalog/products/{product}', [
+        ProductController::class,
+        'publicShow'
+    ]);
+
+    // Protected management endpoints
+    Route::middleware('auth:sanctum')->group(function () {
+
+        Route::middleware('permission:products.view')
+            ->get('/products', [ProductController::class, 'index']);
+
+        Route::middleware('permission:products.create')
+            ->post('/products', [ProductController::class, 'store']);
+
+        Route::middleware('permission:products.view')
+            ->get('/products/{product}', [ProductController::class, 'show']);
+
+        Route::middleware('permission:products.update')
+            ->match(['put', 'patch'], '/products/{product}', [
+                ProductController::class,
+                'update'
+            ]);
+
+        Route::middleware('permission:products.delete')
+            ->delete('/products/{product}', [
+                ProductController::class,
+                'destroy'
+            ]);
+
+        Route::middleware('permission:categories.manage')
+            ->apiResource('categories', CategoryController::class);
+
+        Route::middleware('permission:brands.manage')
+            ->apiResource('brands', BrandController::class);
+    });
+
+    Route::middleware('permission:brands.manage')
+        ->apiResource('brands', BrandController::class);
+
+    Route::middleware('permission:categories.manage')
+        ->apiResource('categories', CategoryController::class);
+
+    Route::middleware('permission:brands.manage')
+        ->apiResource('brands', BrandController::class);
 });

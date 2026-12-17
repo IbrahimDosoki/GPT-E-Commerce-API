@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class AttributeValue extends Model
 {
+    protected $fillable = [
+        'attribute_id',
+        'value',
+        'slug',
+    ];
+
     // attribute valuse belong to attribute 
     public function attribute(): BelongsTo
     {
